@@ -33,10 +33,10 @@
     overflow: hidden;
     background-color: var(--bg-base);
     background-image:
-      radial-gradient(circle, var(--dot) 11px, transparent 12px),
-      radial-gradient(circle, var(--dot) 11px, transparent 12px);
-    background-size: 64px 64px;
-    background-position: 0 0, 32px 32px;
+      radial-gradient(circle, var(--dot) 5px, transparent 5.6px),
+      radial-gradient(circle, var(--dot) 5px, transparent 5.6px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
     color: var(--ink);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     user-select: none;
@@ -438,27 +438,38 @@
     }
   });
 
-  // 클릭/탭한 위치에 연하늘색 하트 뿅 효과
+  // 클릭/탭한 위치에 연하늘색 하트 2~3개 뿅 효과
+  function spawnHeart(x, y, delayMs) {
+    setTimeout(() => {
+      const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      heart.setAttribute("viewBox", "0 0 24 24");
+      heart.setAttribute("class", "pop-heart");
+      const offsetX = (Math.random() - 0.5) * 24;
+      const offsetY = (Math.random() - 0.5) * 14;
+      heart.style.left = `${(x + offsetX).toFixed(1)}px`;
+      heart.style.top = `${(y + offsetY).toFixed(1)}px`;
+      const drift = (Math.random() - 0.5) * 44;
+      const rot = (Math.random() - 0.5) * 34;
+      heart.style.setProperty("--hx", `${drift.toFixed(1)}px`);
+      heart.style.setProperty("--hr", `${rot.toFixed(1)}deg`);
+      const size = 15 + Math.random() * 11;
+      heart.style.width = `${size.toFixed(0)}px`;
+      heart.style.height = `${size.toFixed(0)}px`;
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M12 20.6l-1.45-1.32C5.4 14.62 2 11.54 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.79-3.4 6.87-8.55 11.54L12 20.6z");
+      path.setAttribute("fill", Math.random() > 0.45 ? "#9ad5f5" : "#b3e0f9");
+      heart.appendChild(path);
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+      setTimeout(() => { if (heart.parentNode) heart.remove(); }, 900);
+    }, delayMs);
+  }
+
   document.addEventListener("pointerdown", (e) => {
-    const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    heart.setAttribute("viewBox", "0 0 24 24");
-    heart.setAttribute("class", "pop-heart");
-    heart.style.left = `${e.clientX}px`;
-    heart.style.top = `${e.clientY}px`;
-    const drift = (Math.random() - 0.5) * 26;
-    const rot = (Math.random() - 0.5) * 28;
-    heart.style.setProperty("--hx", `${drift.toFixed(1)}px`);
-    heart.style.setProperty("--hr", `${rot.toFixed(1)}deg`);
-    const size = 20 + Math.random() * 8;
-    heart.style.width = `${size.toFixed(0)}px`;
-    heart.style.height = `${size.toFixed(0)}px`;
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", "M12 20.6l-1.45-1.32C5.4 14.62 2 11.54 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.79-3.4 6.87-8.55 11.54L12 20.6z");
-    path.setAttribute("fill", "#9ad5f5");
-    heart.appendChild(path);
-    document.body.appendChild(heart);
-    heart.addEventListener("animationend", () => heart.remove(), { once: true });
-    setTimeout(() => { if (heart.parentNode) heart.remove(); }, 850);
+    const count = Math.random() > 0.4 ? 3 : 2;
+    for (let i = 0; i < count; i++) {
+      spawnHeart(e.clientX, e.clientY, i * 65);
+    }
   }, { passive: true });
 
   upd(false);
