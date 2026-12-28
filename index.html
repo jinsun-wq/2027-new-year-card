@@ -280,6 +280,36 @@
     pointer-events: none;
   }
 
+  /* 클릭 시 뿅 나타나는 연하늘색 하트 */
+  .pop-heart {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    z-index: 50;
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+    animation: heartPop 0.72s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+    filter: drop-shadow(0 2px 6px rgba(135, 196, 232, 0.45));
+  }
+
+  @keyframes heartPop {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.35) rotate(var(--hr, 0deg));
+    }
+    22% {
+      opacity: 1;
+      transform: translate(-50%, -72%) scale(1.18) rotate(var(--hr, 0deg));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--hx, 0px)), -140%) scale(0.88) rotate(var(--hr, 0deg));
+    }
+  }
+
   @media (min-width: 720px) {
     .card-shell {
       width: min(44vw, 390px);
@@ -407,6 +437,29 @@
       upd(true);
     }
   });
+
+  // 클릭/탭한 위치에 연하늘색 하트 뿅 효과
+  document.addEventListener("pointerdown", (e) => {
+    const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    heart.setAttribute("viewBox", "0 0 24 24");
+    heart.setAttribute("class", "pop-heart");
+    heart.style.left = `${e.clientX}px`;
+    heart.style.top = `${e.clientY}px`;
+    const drift = (Math.random() - 0.5) * 26;
+    const rot = (Math.random() - 0.5) * 28;
+    heart.style.setProperty("--hx", `${drift.toFixed(1)}px`);
+    heart.style.setProperty("--hr", `${rot.toFixed(1)}deg`);
+    const size = 20 + Math.random() * 8;
+    heart.style.width = `${size.toFixed(0)}px`;
+    heart.style.height = `${size.toFixed(0)}px`;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M12 20.6l-1.45-1.32C5.4 14.62 2 11.54 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.79-3.4 6.87-8.55 11.54L12 20.6z");
+    path.setAttribute("fill", "#9ad5f5");
+    heart.appendChild(path);
+    document.body.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    setTimeout(() => { if (heart.parentNode) heart.remove(); }, 850);
+  }, { passive: true });
 
   upd(false);
 })();
