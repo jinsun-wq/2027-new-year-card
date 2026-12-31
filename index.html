@@ -184,6 +184,239 @@
     animation: gentleSpin 2.6s ease-in-out infinite;
   }
 
+  /* 왼쪽 아래 방명록 버튼 */
+  .gb-btn {
+    position: fixed;
+    left: max(18px, env(safe-area-inset-left));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid rgba(154, 213, 245, 0.8);
+    border-radius: 999px;
+    background: rgba(255, 253, 246, 0.86);
+    color: rgba(74, 63, 53, 0.88);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 4px 14px rgba(122, 108, 86, 0.12);
+    transition: transform 0.16s ease;
+    touch-action: manipulation;
+  }
+
+  .gb-btn:active {
+    transform: scale(0.95);
+  }
+
+  .gb-badge {
+    display: none;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #9ad5f5;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .gb-badge.show {
+    display: inline-block;
+  }
+
+  /* 방명록 오버레이 + 시트 */
+  .gb-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(74, 63, 53, 0.24);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 12px max(16px, env(safe-area-inset-bottom));
+    touch-action: auto;
+  }
+
+  .gb-overlay.open {
+    display: flex;
+  }
+
+  .gb-sheet {
+    width: min(100%, 440px);
+    max-height: 78vh;
+    background: #fffdf6;
+    border: 1.5px solid #d7eefb;
+    border-radius: 22px;
+    box-shadow: 0 18px 42px rgba(74, 63, 53, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .gb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid #eef6fc;
+    background: linear-gradient(180deg, #f3faff 0%, #fffdf6 100%);
+  }
+
+  .gb-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .gb-close {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(154, 213, 245, 0.26);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .gb-form {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef6fc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fffdf6;
+  }
+
+  .gb-input, .gb-textarea {
+    width: 100%;
+    border: 1px solid #d7eefb;
+    border-radius: 12px;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .gb-input:focus, .gb-textarea:focus {
+    border-color: #7cc4ec;
+    box-shadow: 0 0 0 3px rgba(154, 213, 245, 0.28);
+  }
+
+  .gb-textarea {
+    resize: none;
+    min-height: 62px;
+    line-height: 1.45;
+  }
+
+  .gb-form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .gb-status {
+    font-size: 12px;
+    color: #857666;
+    min-height: 16px;
+  }
+
+  .gb-submit {
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: #77c2ec;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(119, 194, 236, 0.35);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .gb-submit:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .gb-submit:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .gb-list {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    touch-action: pan-y;
+  }
+
+  .gb-empty {
+    text-align: center;
+    color: #9a8b7a;
+    font-size: 13px;
+    padding: 24px 8px;
+  }
+
+  .gb-item {
+    background: #f5fbff;
+    border: 1px solid #dff0fc;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .gb-item-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .gb-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #467896;
+  }
+
+  .gb-time {
+    font-size: 11px;
+    color: #9a8b7a;
+    white-space: nowrap;
+  }
+
+  .gb-msg {
+    font-size: 14px;
+    line-height: 1.48;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
   @keyframes gentleSpin {
     0%, 100% { transform: rotate(-10deg) translateY(0); }
     50% { transform: rotate(10deg) translateY(-1.5px); }
@@ -245,6 +478,31 @@
       <div class="card-shadow" id="cardShadow"></div>
     </div>
   </main>
+
+  <button class="gb-btn" id="gbBtn" type="button" aria-label="방명록 열기">
+    <span>💌 방명록</span>
+    <span class="gb-badge" id="gbBadge">0</span>
+  </button>
+
+  <div class="gb-overlay" id="gbOverlay" aria-hidden="true">
+    <div class="gb-sheet" id="gbSheet" role="dialog" aria-modal="true" aria-label="2027 한마디 방명록">
+      <div class="gb-head">
+        <div class="gb-title">💌 2027 한마디 방명록</div>
+        <button class="gb-close" id="gbClose" type="button" aria-label="방명록 닫기">×</button>
+      </div>
+      <form class="gb-form" id="gbForm">
+        <input class="gb-input" id="gbName" type="text" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="nickname" />
+        <textarea class="gb-textarea" id="gbMsg" maxlength="200" placeholder="진선님과 모두에게 새해 한마디 남겨 주세요!" required></textarea>
+        <div class="gb-form-row">
+          <div class="gb-status" id="gbStatus"></div>
+          <button class="gb-submit" id="gbSubmit" type="submit">남기기</button>
+        </div>
+      </form>
+      <div class="gb-list" id="gbList">
+        <div class="gb-empty">불러오는 중...</div>
+      </div>
+    </div>
+  </div>
 
   <audio id="bgm" src="bgm.mp3?v=2" loop preload="auto" playsinline></audio>
   <button class="bgm-btn" id="bgmBtn" type="button" aria-label="오르골 음악 켜기 또는 끄기">
@@ -398,12 +656,148 @@
 
   document.addEventListener("pointerdown", (e) => {
     tryPlayBgm();
-    if (e.target.closest("#bgmBtn")) return;
+    if (e.target.closest("#bgmBtn") || e.target.closest("#gbBtn") || e.target.closest("#gbOverlay")) return;
     const count = Math.random() > 0.4 ? 3 : 2;
     for (let i = 0; i < count; i++) {
       spawnHeart(e.clientX, e.clientY, i * 65);
     }
   }, { passive: true });
+
+  // 방명록 (Google 시트 Apps Script 연동)
+  const GB_API = "https://script.google.com/macros/s/AKfycbwGZrVrzTwn6OslbPjiijNsevsV43XoVFYsmp9KyiG-2F4S52jIcwbjNqa93HlqBsBH/exec";
+  const gbBtn = document.getElementById("gbBtn");
+  const gbBadge = document.getElementById("gbBadge");
+  const gbOverlay = document.getElementById("gbOverlay");
+  const gbSheet = document.getElementById("gbSheet");
+  const gbClose = document.getElementById("gbClose");
+  const gbForm = document.getElementById("gbForm");
+  const gbName = document.getElementById("gbName");
+  const gbMsg = document.getElementById("gbMsg");
+  const gbStatus = document.getElementById("gbStatus");
+  const gbSubmit = document.getElementById("gbSubmit");
+  const gbList = document.getElementById("gbList");
+
+  let gbLoaded = false;
+
+  function renderComments(items) {
+    const clean = (items || []).filter((it) => {
+      const n = String(it.name || "").trim();
+      const m = String(it.message || "").trim();
+      const t = String(it.createdAt || "").trim();
+      if (!m) return false;
+      if (t === "createdAt" && n === "name" && m === "message") return false;
+      return true;
+    });
+    if (clean.length > 0) {
+      gbBadge.textContent = clean.length > 99 ? "99+" : String(clean.length);
+      gbBadge.classList.add("show");
+    } else {
+      gbBadge.classList.remove("show");
+    }
+    gbList.innerHTML = "";
+    if (clean.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "gb-empty";
+      empty.textContent = "아직 남겨진 글이 없어요. 첫 한마디를 남겨 주세요!";
+      gbList.appendChild(empty);
+      return;
+    }
+    clean.forEach((it) => {
+      const card = document.createElement("div");
+      card.className = "gb-item";
+      const head = document.createElement("div");
+      head.className = "gb-item-head";
+      const nameEl = document.createElement("span");
+      nameEl.className = "gb-name";
+      nameEl.textContent = String(it.name || "익명");
+      const timeEl = document.createElement("span");
+      timeEl.className = "gb-time";
+      timeEl.textContent = String(it.createdAt || "");
+      head.appendChild(nameEl);
+      head.appendChild(timeEl);
+      const msgEl = document.createElement("div");
+      msgEl.className = "gb-msg";
+      msgEl.textContent = String(it.message || "");
+      card.appendChild(head);
+      card.appendChild(msgEl);
+      gbList.appendChild(card);
+    });
+  }
+
+  async function loadComments() {
+    try {
+      const res = await fetch(GB_API + "?t=" + Date.now(), { method: "GET" });
+      const data = await res.json();
+      if (data && data.ok) {
+        renderComments(data.items);
+        gbLoaded = true;
+      } else {
+        throw new Error("bad_response");
+      }
+    } catch (_) {
+      if (!gbLoaded) {
+        gbList.innerHTML = "";
+        const err = document.createElement("div");
+        err.className = "gb-empty";
+        err.textContent = "방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.";
+        gbList.appendChild(err);
+      }
+    }
+  }
+
+  function openGb() {
+    gbOverlay.classList.add("open");
+    gbOverlay.setAttribute("aria-hidden", "false");
+    gbStatus.textContent = "";
+    loadComments();
+  }
+
+  function closeGb() {
+    gbOverlay.classList.remove("open");
+    gbOverlay.setAttribute("aria-hidden", "true");
+  }
+
+  gbBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+  gbBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openGb();
+  });
+  gbClose.addEventListener("click", closeGb);
+  gbOverlay.addEventListener("click", (e) => {
+    if (e.target === gbOverlay) closeGb();
+  });
+  gbSheet.addEventListener("pointerdown", (e) => e.stopPropagation());
+
+  gbForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = gbMsg.value.trim();
+    const name = gbName.value.trim() || "익명";
+    if (!message) {
+      gbStatus.textContent = "한마디를 입력해 주세요!";
+      return;
+    }
+    gbSubmit.disabled = true;
+    gbStatus.textContent = "남기는 중...";
+    try {
+      const res = await fetch(GB_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ name, message })
+      });
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || "failed");
+      gbMsg.value = "";
+      gbStatus.textContent = "남겼어요! 감사합니다 💙";
+      await loadComments();
+    } catch (_) {
+      gbStatus.textContent = "전송에 실패했어요. 다시 시도해 주세요.";
+    } finally {
+      gbSubmit.disabled = false;
+    }
+  });
+
+  // 초기 배지 카운트 로딩
+  loadComments();
 
   // 부드럽게 흩날리는 눈 효과
   const snowCanvas = document.getElementById("snowCanvas");
